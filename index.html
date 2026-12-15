@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J&amp;T Cargo · Reconciliation Dashboard · 对账进度看板</title>
+<meta name="claude:search" content="J&T Cargo green and white themed bilingual (English/Chinese) reconciliation progress dashboard with light and dark mode. Filters invoices by month and status, and shows revenue, cost, gross profit and margin percentage per month and per revenue category. Similar to a finance or logistics invoicing report.">
+<style>
+:root{--onac:#fff;--bg:#f1f8f3;--card:#fff;--tx:#10281a;--mu:#5b7466;--bd:#dcebe1;--ac:#00843d;--ok:#16a34a;--wa:#d97706;--in:#7c3aed;--bar:#e3f1e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--onac:#05160c;--bg:#07130c;--card:#0f2217;--tx:#e8f5ec;--mu:#8fb09c;--bd:#1b3a29;--ac:#34d17a;--ok:#4ade80;--wa:#fbbf24;--in:#a78bfa;--bar:#1a3526}}
+:root[data-theme="dark"]{color-scheme:dark;--onac:#05160c;--bg:#07130c;--card:#0f2217;--tx:#e8f5ec;--mu:#8fb09c;--bd:#1b3a29;--ac:#34d17a;--ok:#4ade80;--wa:#fbbf24;--in:#a78bfa;--bar:#1a3526}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.w{max-width:1180px;margin:auto;padding:16px}
+header{margin-bottom:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:20px;margin:0}h1 small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+h2{font-size:15px;margin:0 0 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:14px}
+.bar label{color:var(--mu);font-size:12px}.bar input{min-width:150px;flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.k .l{color:var(--mu);font-size:12px}.k .v{font-size:22px;font-weight:700;margin-top:2px}.k .s{color:var(--mu);font-size:11px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.r{margin-bottom:12px}.r .t{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.tr{height:10px;background:var(--bar);border-radius:6px;overflow:hidden;margin:4px 0}.tr i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.r .m{font-size:12px;color:var(--mu)}
+.tw{overflow-x:auto;margin-bottom:14px}table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--mu);font-size:12px;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.wr{white-space:normal;min-width:200px;color:var(--mu);font-size:12px}
+tfoot td{font-weight:700;border-bottom:0}
+.chip{padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor}
+.inv{color:var(--ok)}.rec{color:var(--wa)}.pi{color:var(--in)}
+.pos{color:var(--ok)}.empty{color:var(--mu);padding:20px;text-align:center}
+.note{color:var(--mu);font-size:12px;margin-top:6px}
+.hd{background:linear-gradient(120deg,#006b32,#00a650);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 6px 18px rgba(0,132,61,.25)}
+.hd h1 small{color:#d6f5e2}.hd button{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+.br{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lg{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex}.lg img,.lg svg{height:42px;width:auto;display:block}
+.by{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d6f5e2}.by b{color:#fff;letter-spacing:.06em}
+.ed{cursor:pointer;border-bottom:1px dashed var(--mu)}button.chip{background:transparent;cursor:pointer;padding:2px 8px}
+.sig{text-align:center;margin:26px 0 8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.sig b{display:block;margin-top:4px;font-size:22px;letter-spacing:.12em;background:linear-gradient(90deg,var(--ac),#9be8bb,var(--ac));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+.sig i{display:block;font-style:normal;font-size:12px;letter-spacing:.3em;color:var(--ac);margin-top:2px}
+@keyframes sh{to{background-position:200% 0}}@media (prefers-reduced-motion:reduce){.sig b{animation:none}}
+.dn{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.dn svg{width:180px;max-width:100%;height:auto}.lgd{display:grid;gap:8px;font-size:13px;flex:1;min-width:160px}.lgd div{display:flex;align-items:center;gap:8px}.lgd i{width:12px;height:12px;border-radius:3px;display:inline-block}.lgd b{margin-left:auto}.lgd small{color:var(--mu);font-weight:400}.lgd.row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:6px}#ch2 svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="hd">
+ <div><div class="br"><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="501 46 2218 524" role="img" aria-label="J&amp;T Cargo"><path fill="#078337" fill-rule="evenodd" d="M1161,560C1125,557 1071,541 1054,526C1051,524 1047,521 1044,519C1025,508 1012,487 1003,450C1000,437 1000,414 1004,401C1006,396 1007,392 1007,391C1007,389 1017,369 1021,362C1039,334 1045,326 1058,314C1063,310 1071,303 1075,298C1082,291 1091,283 1108,269C1115,263 1116,260 1112,254C1095,232 1078,198 1074,182C1068,151 1067,131 1072,108C1077,82 1082,65 1085,62C1089,56 1084,56 1247,56L1397,56L1399,58C1403,62 1400,69 1391,85C1388,90 1385,94 1385,95C1385,96 1372,122 1368,128C1365,132 1361,138 1359,143C1357,147 1353,155 1349,161C1345,167 1341,173 1340,175C1336,183 1332,179 1332,167L1332,159L1328,150L1323,140L1316,135C1313,133 1309,130 1308,130C1308,129 1301,128 1292,126C1250,119 1222,133 1205,169C1200,180 1199,197 1202,209C1205,222 1222,252 1231,260C1234,263 1240,270 1244,276C1253,288 1280,316 1294,326C1297,329 1301,332 1302,333C1310,343 1333,360 1339,360C1346,360 1354,345 1359,321C1363,299 1365,294 1368,291L1371,288L1377,288C1380,289 1386,290 1390,291C1393,292 1402,294 1408,295C1425,299 1438,303 1446,307C1450,308 1454,310 1457,311C1464,313 1465,316 1465,324C1464,333 1461,344 1459,350C1458,353 1456,358 1455,362C1455,365 1453,371 1452,374C1451,376 1449,381 1449,385C1447,392 1440,405 1432,420C1423,436 1416,450 1416,453C1416,456 1419,461 1425,468C1435,480 1442,488 1444,492C1445,494 1448,498 1451,501C1453,504 1457,508 1458,510C1460,513 1477,533 1484,542C1486,545 1489,549 1490,550L1491,554L1489,556C1486,559 1461,560 1414,560C1366,559 1370,560 1356,546C1339,531 1340,531 1320,538C1313,541 1306,543 1305,543C1303,543 1298,545 1292,547C1287,548 1280,551 1276,551C1272,552 1264,554 1258,555C1237,560 1196,562 1161,560ZM523,559C509,558 507,555 516,541C518,540 520,536 521,533C522,528 530,513 532,510C535,507 543,492 544,486C548,477 557,463 561,461L565,459L665,459L766,458L769,457C772,455 775,450 776,444C777,442 778,437 780,432C781,427 783,417 785,408C786,400 788,391 789,387C792,378 798,350 799,341C800,332 802,327 804,321C806,317 807,310 815,272C817,262 820,249 821,245C823,240 825,231 826,225C828,214 835,186 839,172C840,167 841,160 842,156C843,153 844,147 845,145C845,143 847,135 848,128C849,122 851,114 852,111C853,107 855,101 856,96C860,75 864,61 868,58C870,57 993,56 998,58C1007,60 1007,65 1001,91C999,101 996,112 995,116C994,120 993,129 991,135C990,141 988,151 987,156C986,162 983,173 981,180C975,203 972,217 968,235C967,244 964,254 963,257C962,260 961,267 960,272C959,277 957,287 955,293C953,299 951,310 950,316C947,330 936,380 933,391C931,395 930,403 929,408C928,413 927,421 926,426C920,450 918,460 917,465C913,478 906,506 905,515C903,526 896,552 894,555C891,560 900,559 710,560C613,560 528,559 523,559ZM1552,559C1543,558 1540,556 1540,552C1540,548 1545,525 1548,515C1552,502 1553,497 1554,488C1556,481 1562,454 1565,443C1567,436 1572,414 1576,399C1577,393 1579,385 1580,381C1582,377 1584,371 1584,366C1585,361 1588,349 1591,338C1601,302 1606,282 1608,272C1609,265 1611,258 1612,255C1613,252 1615,245 1616,239C1617,233 1619,227 1619,226C1621,222 1624,206 1624,202C1624,193 1621,193 1522,194C1443,194 1417,193 1414,189C1412,186 1420,166 1429,152C1431,149 1435,142 1438,136C1441,130 1446,120 1450,113C1454,106 1461,94 1465,85C1478,61 1480,59 1497,58C1505,57 1593,56 1780,56C2076,56 2058,56 2059,62C2059,65 2042,83 2036,87C2032,89 2035,89 1952,89L1896,89L1891,91C1882,95 1878,104 1884,107C1885,107 1900,108 1932,108C1957,108 1983,108 1990,109C2013,109 2015,114 1997,128C1986,136 1992,135 1915,135C1855,136 1846,136 1843,137C1837,140 1832,147 1834,150C1835,153 1841,153 1900,154L1960,154L1962,156C1964,159 1963,160 1957,166C1954,169 1949,175 1946,179C1932,193 1935,193 1845,194L1773,194L1770,196C1768,198 1764,213 1761,226C1760,233 1755,252 1752,264C1750,269 1747,280 1746,288C1744,296 1741,308 1739,315C1737,322 1736,330 1735,332C1735,335 1733,342 1732,346C1730,351 1728,361 1727,367C1725,373 1723,380 1722,382C1720,389 1714,412 1712,425C1711,432 1708,441 1707,446C1705,450 1704,455 1704,456C1704,457 1703,462 1701,466C1700,470 1698,480 1696,487C1692,512 1683,546 1679,553C1679,555 1677,557 1675,558L1672,559L1616,560C1585,560 1556,559 1552,559ZM1902,559C1899,559 1894,557 1890,556C1887,555 1882,553 1878,552C1865,548 1857,541 1848,528C1841,517 1840,513 1838,497L1836,486L1838,468L1840,450L1844,442C1846,438 1849,432 1850,430C1851,425 1860,413 1869,403C1891,377 1927,363 1964,364C1982,365 1985,369 1978,386C1974,398 1972,399 1958,399C1923,399 1897,418 1886,449L1883,460L1883,477L1882,494L1886,502L1890,509L1901,515C1914,522 1921,524 1936,524L1946,524L1949,526L1952,529L1951,536C1951,547 1948,554 1943,557C1938,559 1913,561 1902,559ZM1984,559C1975,558 1972,557 1972,554C1972,550 1978,536 1982,529C1984,526 1987,520 1990,515C1992,510 2001,491 2011,472C2020,454 2029,435 2031,430C2034,425 2037,420 2038,418C2039,415 2041,411 2042,409C2046,398 2060,371 2063,368C2068,364 2072,364 2095,364C2120,365 2121,366 2124,388C2124,394 2125,402 2126,405C2126,408 2127,415 2128,422C2128,428 2129,437 2130,444C2131,455 2134,482 2137,502C2144,563 2146,560 2119,559C2098,559 2097,559 2095,542C2092,510 2092,509 2061,510C2034,511 2036,510 2022,538L2013,556L2009,558C2004,560 1998,560 1984,559ZM2172,559C2167,556 2167,553 2168,541C2170,528 2176,493 2179,485C2182,473 2187,446 2189,430C2190,426 2191,420 2192,417C2192,415 2194,407 2195,401C2201,368 2202,367 2225,365C2278,358 2316,367 2326,387C2331,397 2332,416 2328,428C2324,439 2310,455 2298,462C2296,464 2294,466 2294,467C2293,469 2293,470 2299,480C2302,486 2304,493 2305,510C2305,516 2306,528 2307,536C2309,558 2309,558 2288,559C2265,561 2263,558 2261,519C2260,493 2256,487 2241,485C2225,483 2223,485 2217,510C2216,515 2214,523 2213,528C2212,537 2209,549 2207,554C2206,556 2205,557 2203,558C2199,559 2175,560 2172,559ZM2414,559C2410,558 2405,557 2401,556C2398,555 2393,553 2391,553C2373,547 2353,526 2348,506C2346,498 2346,478 2347,470C2353,444 2356,433 2365,422C2367,419 2370,415 2373,412C2388,390 2415,373 2448,365C2463,362 2507,364 2516,369C2521,371 2522,373 2521,383C2521,400 2518,402 2500,400C2471,398 2440,402 2431,410C2429,411 2425,414 2422,415C2409,422 2394,444 2390,462C2384,489 2389,504 2407,516C2416,522 2420,523 2437,523C2457,523 2461,521 2463,505C2466,487 2464,482 2455,482C2450,482 2449,482 2447,479C2443,475 2443,474 2446,462C2450,447 2452,447 2482,448C2501,448 2504,449 2506,453C2507,456 2505,478 2502,492C2500,497 2498,507 2497,513C2490,550 2490,550 2475,555C2461,559 2431,561 2414,559ZM2585,558C2562,554 2541,541 2533,525C2523,506 2522,464 2532,442C2534,438 2535,435 2535,434C2535,431 2546,412 2553,405C2577,377 2600,365 2635,363L2650,363L2659,365C2693,374 2709,396 2710,434L2710,449L2707,462C2705,469 2703,477 2702,480C2700,483 2699,487 2698,490C2697,492 2694,498 2692,503L2687,513L2673,527L2658,541L2648,547C2630,555 2599,561 2585,558ZM2622,521C2645,509 2663,479 2665,450C2667,419 2655,400 2634,398C2598,396 2570,433 2570,484L2570,494L2573,502C2581,519 2589,524 2608,524C2616,523 2619,523 2622,521ZM2084,475C2089,473 2089,469 2088,458C2087,452 2087,441 2086,433C2085,418 2084,414 2081,414C2077,414 2068,429 2062,446C2061,449 2059,455 2057,459C2052,469 2052,469 2055,472C2059,477 2076,478 2084,475ZM1234,472C1248,467 1271,456 1274,452C1278,447 1277,446 1252,418C1250,415 1245,409 1241,405C1228,388 1223,382 1221,381C1220,380 1217,376 1214,372C1212,369 1205,361 1199,355C1187,343 1186,342 1179,347C1177,349 1173,352 1169,354C1162,359 1138,381 1134,386C1126,397 1122,416 1125,428C1130,445 1152,466 1170,472C1183,476 1186,476 1204,476L1222,475L1234,472ZM2257,448C2272,445 2280,439 2284,428C2288,415 2286,408 2277,401L2272,398L2259,397C2240,397 2240,396 2235,420C2229,451 2231,454 2257,448Z"/></svg></span><h1 id="ti"></h1></div><span class="by">✦ Made by <b>郭锦义</b> · KD SPV</span></div>
+ <div class="tools">
+  <span id="lv" style="font-size:12px;letter-spacing:.08em;align-self:center;color:#d6f5e2">Data per 14/12/2026</span>
+  <button id="bl" aria-label="Language"></button>
+  <button id="bt" aria-label="Theme"></button>
+ </div>
+</header>
+
+<div class="bar">
+ <label id="lm"></label><span id="mb"></span>
+ <label id="ls"></label><select id="fs"></select>
+ <input id="q" type="search">
+ <button id="rs"></button>
+</div>
+
+<div class="kpis" id="kp"></div>
+<div class="g2">
+ <div class="card"><h2 id="h1"></h2><div id="sp"></div></div>
+ <div class="card"><h2 id="h2"></h2><div id="st"></div></div>
+</div>
+<div class="g2">
+ <div class="card"><h2 id="c1"></h2><div id="ch1"></div><p class="note" id="n1"></p></div>
+ <div class="card"><h2 id="c2"></h2><div id="ch2"></div><p class="note" id="n2"></p></div>
+</div>
+<div id="tb"></div>
+<p class="note" id="fn"></p>
+<div class="sig">✦ Made by ✦<b>郭锦义</b><i>KD SPV</i></div>
+</div>
+
+<script>
+let D=[
+{m:'A',zh:'11部 1726 运输费',en:'Dept 11 · 1726 transport fee',inv:6512900000,s:'inv'},
+{m:'A',zh:'11部 226 运输费',en:'Dept 11 · 226 transport fee',inv:853000000,s:'inv'},
+{m:'A',zh:'11部 37个 运输费',en:'Dept 11 · 37 units transport fee',inv:159600000,s:'inv'},
+{m:'A',zh:'11部 异常费',en:'Dept 11 · abnormal fee',inv:35378516,s:'inv'},
+{m:'A',zh:'11部 858个LOLO',en:'Dept 11 · 858 LOLO',inv:735337227,s:'inv'},
+{m:'A',zh:'14部 LCL',en:'Dept 14 · LCL',inv:8430000,s:'inv'},
+{m:'A',zh:'15部 LCL',en:'Dept 15 · LCL',inv:8660000,s:'inv'},
+{m:'A',zh:'11部 150个 LOLO',en:'Dept 11 · 150 LOLO',inv:142901966,s:'pi'},
+{m:'A',zh:'11部 180个 LOLO',en:'Dept 11 · 180 LOLO',inv:171248919,s:'pi'},
+{m:'A',zh:'11部 146个 LOLO',en:'Dept 11 · 146 LOLO',inv:139495299,s:'pi'},
+{m:'S',c:'tr',zh:'运输',en:'Transport',rev:1594300000,cost:1416700000,s:'rec'},
+{m:'S',c:'lolo',zh:'LOLO 费用',en:'LOLO fee',rev:349029638,cost:342185920,s:'rec'},
+{m:'S',c:'tr',zh:'14部32个运输费',en:'Dept 14 · 32 units transport fee',rev:121600000,cost:107080000,s:'inv'},
+{m:'S',c:'ab',zh:'异常费用',en:'Abnormal fee',rev:12318069,cost:4068069,s:'rec'},
+{m:'O',c:'tr',zh:'运输',en:'Transport',rev:3883600000,cost:3449000000,s:'rec',n:'n1'},
+{m:'O',c:'lolo',zh:'LOLO 费用',en:'LOLO fee',rev:430231090,cost:421795187,s:'rec',n:'n1'}
+];D.forEach((r,i)=>{r.id='i'+String(i).padStart(2,'0');r.o=i});const D0=D.slice();
+const L={
+en:{ti:'Reconciliation Progress Dashboard',sub:'Source: Report_kemajuan_rekon.xlsx · Amounts in IDR',lm:'Month',ls:'Status',q:'Search item…',rs:'Reset',all:'All',
+ mA:'Jun–Aug',mS:'Sep',mO:'Oct',
+ inv:'Invoiced',rec:'Reconciling with BYD',pi:'PI in application',
+ tr:'Transport',lolo:'LOLO fee',ab:'Abnormal fee',
+ k1:'Invoice amount (Jun–Aug)',k2:'Revenue',k3:'Cost',k4:'Gross profit',k5:'Gross margin %',k5s:'Gross profit ÷ revenue',
+ h1:'Selling portion & margin %',h2:'Progress status',c1:'Share of amount by status',c1n:'Jun–Aug counts invoice amount, Sep–Oct counts revenue. The status you pick is highlighted; the other slices stay visible.',c2n:'Jun–Aug has invoice amount only, so there is no revenue or cost to chart.',c2h:'Sep and Oct only. The month you pick is highlighted; the status filter and search still apply.',c2:'Revenue vs cost vs gross profit by month',share:'of revenue',mg:'margin',cnt:'items',
+ item:'Item',iamt:'Invoice amount',st:'Status',rev:'Revenue',cost:'Cost',gp:'Gross profit',gm:'Margin %',nt:'Note',tot:'Total',
+ n1:'All supporting data is ready; will be sent to BYD for reconciliation this week.',
+ no:'No data matches the filters.',
+ fn:'Margin % is calculated consistently as gross profit ÷ revenue. In the source file, row “LOLO fee” (Sep) divides by cost, so its value differs slightly (2.00% vs 1.96%).',
+ bt:['☀️ Day','🌙 Night']},
+zh:{ti:'对账进度看板',sub:'数据来源：Report_kemajuan_rekon.xlsx · 金额单位：印尼盾',lm:'月份',ls:'进度',q:'搜索项目…',rs:'重置',all:'全部',
+ mA:'6月-8月',mS:'9月',mO:'10月',
+ inv:'开票了',rec:'在跟BYD核对账',pi:'PI在申请',
+ tr:'运输',lolo:'LOLO 费用',ab:'异常费用',
+ k1:'开票金额（6-8月）',k2:'收入',k3:'成本',k4:'毛利',k5:'毛利率',k5s:'毛利 ÷ 收入',
+ h1:'销售占比与毛利率',h2:'进度状态',c1:'各进度金额占比',c1n:'6-8月按开票金额、9-10月按收入计算。所选进度会高亮，其余部分仍然显示。',c2n:'6-8月只有开票金额，没有收入和成本数据，因此无法绘制。',c2h:'仅含9月和10月。所选月份会高亮，“进度”筛选和搜索仍然有效。',c2:'各月收入、成本与毛利对比',share:'收入占比',mg:'毛利率',cnt:'项',
+ item:'项目',iamt:'开票的数量',st:'进度',rev:'收入',cost:'成本',gp:'毛利',gm:'毛利率',nt:'备注',tot:'合计',
+ n1:'所有佐证数据均已备齐，本周将发给BYD进行核对',
+ no:'没有符合筛选条件的数据。',
+ fn:'毛利率统一按 毛利 ÷ 收入 计算。原 Excel 中 9月“LOLO 费用”一行是除以成本，所以数值略有差异（2.00% 对 1.96%）。',
+ bt:['☀️ 白天','🌙 夜间']}};
+const S={lang:'en',m:'all',s:'all',q:'',theme:null};
+try{const g=localStorage.getItem('lg');if(g)S.lang=g;const t=localStorage.getItem('th');if(t)S.theme=t}catch(e){}
+const $=i=>document.getElementById(i),R=document.documentElement;
+const dark=()=>S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const pct=x=>(x*100).toFixed(2).replace('.',',')+'%';
+const full=n=>Math.round(n).toLocaleString('id-ID');
+function cmp(n){const a=Math.abs(n);if(!a)return '0';if(a>=1e9)return (n/1e9).toFixed(2).replace('.',',')+' M';if(a>=1e6)return (n/1e6).toFixed(1).replace('.',',')+' Juta';return (n/1e3).toFixed(0)+' Ribu'}
+const sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0);
+
+function filt(){const q=S.q.toLowerCase();return D.filter(r=>(S.m==='all'||r.m===S.m)&&(S.s==='all'||r.s===S.s)&&(!q||r.zh.toLowerCase().includes(q)||r.en.toLowerCase().includes(q)))}
+
+function render(){
+ const t=L[S.lang];R.lang=S.lang==='zh'?'zh-CN':'en';
+ if(S.theme)R.setAttribute('data-theme',S.theme);
+ $('ti').innerHTML=t.ti+'<small>'+t.sub+'</small>';
+ $('lm').textContent=t.lm;$('ls').textContent=t.ls;$('q').placeholder=t.q;$('rs').textContent=t.rs;
+ $('bl').textContent=S.lang==='en'?'中文':'English';
+ $('bt').textContent=t.bt[dark()?0:1];
+ $('mb').innerHTML=[['all',t.all],['A',t.mA],['S',t.mS],['O',t.mO]].map(([k,v])=>`<button data-m="${k}" class="${S.m===k?'on':''}">${v}</button>`).join(' ');
+ $('fs').innerHTML=[['all',t.all],['inv',t.inv],['rec',t.rec],['pi',t.pi]].map(([k,v])=>`<option value="${k}" ${S.s===k?'selected':''}>${v}</option>`).join('');
+ const f=filt(),fr=f.filter(r=>r.rev!=null);
+ const inv=sum(f,'inv'),rev=sum(fr,'rev'),cost=sum(fr,'cost'),gp=rev-cost;
+ $('kp').innerHTML=[[t.k1,cmp(inv),full(inv)],[t.k2,cmp(rev),full(rev)],[t.k3,cmp(cost),full(cost)],[t.k4,cmp(gp),full(gp)],[t.k5,rev?pct(gp/rev):'–',t.k5s]]
+  .map(([l,v,s])=>`<div class="card k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+ // selling portion
+ const cats=['tr','lolo','ab'].map(c=>{const a=fr.filter(r=>r.c===c),rv=sum(a,'rev'),g=rv-sum(a,'cost');return{c,rv,g,n:a.length}}).filter(x=>x.n);
+ $('h1').textContent=t.h1;
+ $('sp').innerHTML=cats.length?cats.map(x=>`<div class="r"><div class="t"><b>${t[x.c]}</b><span>${cmp(x.rv)}</span></div><div class="tr"><i style="width:${(x.rv/rev*100).toFixed(1)}%"></i></div><div class="m">${pct(x.rv/rev)} ${t.share} · <b class="pos">${pct(x.g/x.rv)}</b> ${t.mg}</div></div>`).join(''):`<div class="empty">${t.no}</div>`;
+ // status
+ $('h2').textContent=t.h2;
+ const sts=['inv','rec','pi'].map(s=>{const a=f.filter(r=>r.s===s);return{s,n:a.length,v:sum(a,'inv')+sum(a,'rev')}}).filter(x=>x.n),mx=Math.max(...sts.map(x=>x.v),1);
+ $('st').innerHTML=sts.length?sts.map(x=>`<div class="r"><div class="t"><span class="chip ${x.s}">${t[x.s]}</span><span>${cmp(x.v)}</span></div><div class="tr"><i style="width:${(x.v/mx*100).toFixed(1)}%;background:var(--${x.s==='inv'?'ok':x.s==='rec'?'wa':'in'})"></i></div><div class="m">${x.n} ${t.cnt}</div></div>`).join(''):`<div class="empty">${t.no}</div>`;
+
+
+ // charts
+ $('c1').textContent=t.c1;$('c2').textContent=t.c2;
+ const qq=S.q.toLowerCase(),base=(sm,ss)=>D.filter(r=>(sm||S.m==='all'||r.m===S.m)&&(ss||S.s==='all'||r.s===S.s)&&(!qq||r.zh.toLowerCase().includes(qq)||r.en.toLowerCase().includes(qq)));
+ const CL={inv:'var(--ok)',rec:'var(--wa)',pi:'var(--in)'},CF=2*Math.PI*70,dim=k=>S.s!=='all'&&S.s!==k;
+ const d1=base(false,true),all3=['inv','rec','pi'].map(k=>{const a=d1.filter(r=>r.s===k);return{s:k,n:a.length,v:sum(a,'inv')+sum(a,'rev')}}),tot3=all3.reduce((a,x)=>a+x.v,0);let off=0;
+ $('ch1').innerHTML=tot3>0?`<div class="dn"><svg viewBox="0 0 200 200" role="img"><circle cx="100" cy="100" r="70" fill="none" style="stroke:var(--bar)" stroke-width="28"/>${all3.filter(x=>x.v>0).map(x=>{const l=x.v/tot3*CF,e=`<circle cx="100" cy="100" r="70" fill="none" style="stroke:${CL[x.s]};opacity:${dim(x.s)?.2:1}" stroke-width="28" stroke-dasharray="${l} ${CF-l}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=l;return e}).join('')}<text x="100" y="96" text-anchor="middle" style="fill:var(--mu);font-size:11px">${t.tot}</text><text x="100" y="117" text-anchor="middle" style="fill:var(--tx);font-size:16px;font-weight:700">${cmp(tot3)}</text></svg><div class="lgd">${all3.map(x=>`<div style="opacity:${dim(x.s)?.45:1}"><i style="background:${CL[x.s]}"></i><span>${t[x.s]}${S.s===x.s?' ◀':''}</span><b>${pct(x.v/tot3)}<small> · ${cmp(x.v)}</small></b></div>`).join('')}</div></div>`:`<div class="empty">${t.no}</div>`;
+ $('n1').textContent=t.c1n;
+ const d2=base(true,false).filter(r=>r.rev!=null),ms=['S','O'].map(m=>{const a=d2.filter(r=>r.m===m),rv=sum(a,'rev'),co=sum(a,'cost');return{m,rv,co,gp:rv-co,n:a.length}});
+ const bm=Math.max(...ms.flatMap(x=>[x.rv,x.co,x.gp]),1),BH=150,BW=360,gw=BW/ms.length;
+ $('ch2').innerHTML=ms.some(x=>x.n)?`<svg viewBox="0 0 ${BW} 215" role="img"><line x1="0" y1="${BH+20}" x2="${BW}" y2="${BH+20}" style="stroke:var(--bd)"/>${ms.map((x,i)=>{const op=S.m!=='all'&&S.m!==x.m?.25:1;return `<g style="opacity:${op}">`+(x.n?[[x.rv,'var(--ac)'],[x.co,'var(--wa)'],[x.gp,'var(--in)']].map(([v,c],j)=>{const h=Math.max(v/bm*BH,1),bx=i*gw+gw/2-66+j*46,by=BH+20-h;return `<rect x="${bx}" y="${by}" width="40" height="${h}" rx="4" style="fill:${c}"/><text x="${bx+20}" y="${by-4}" text-anchor="middle" style="fill:var(--tx);font-size:9px">${cmp(v)}</text>`}).join(''):`<text x="${i*gw+gw/2}" y="${BH+4}" text-anchor="middle" style="fill:var(--mu);font-size:12px">–</text>`)+`<text x="${i*gw+gw/2}" y="${BH+38}" text-anchor="middle" style="fill:var(--mu);font-size:12px;font-weight:${S.m===x.m?700:400}">${t['m'+x.m]}</text></g>`}).join('')}</svg><div class="lgd row">${[[t.rev,'var(--ac)'],[t.cost,'var(--wa)'],[t.gp,'var(--in)']].map(([l,c])=>`<div><i style="background:${c}"></i><span>${l}</span></div>`).join('')}</div>`:`<div class="empty">${S.m==='A'?t.c2n:t.no}</div>`;
+ $('n2').textContent=S.m==='A'?t.c2n:t.c2h;
+ // tables
+ const chip=(s,id)=>ED?`<button class="chip ${s}" data-id="${id}" data-act="st" title="Klik untuk ganti status">${t[s]} ↻</button>`:`<span class="chip ${s}">${t[s]}</span>`;
+ const num=(r,k)=>ED?`<span class="ed" data-id="${r.id}" data-k="${k}" title="Klik untuk edit">${full(r[k])}</span>`:full(r[k]);
+ let h='';
+ [['A',t.mA],['S',t.mS],['O',t.mO]].forEach(([m,lab])=>{
+  const a=f.filter(r=>r.m===m);if(!a.length)return;
+  if(m==='A'){
+   h+=`<div class="card tw"><h2>${lab}</h2><table><thead><tr><th>${t.item}</th><th class="n">${t.iamt}</th><th>${t.st}</th></tr></thead><tbody>${a.map(r=>`<tr><td>${r[S.lang]}</td><td class="n">${num(r,'inv')}</td><td>${chip(r.s,r.id)}</td></tr>`).join('')}</tbody><tfoot><tr><td>${t.tot}</td><td class="n">${full(sum(a,'inv'))}</td><td></td></tr></tfoot></table></div>`;
+  }else{
+   const rv=sum(a,'rev'),g=rv-sum(a,'cost'),hn=a.some(r=>r.n);
+   h+=`<div class="card tw"><h2>${lab}</h2><table><thead><tr><th>${t.item}</th><th class="n">${t.rev}</th><th class="n">${t.cost}</th><th class="n">${t.gp}</th><th class="n">${t.gm}</th><th>${t.st}</th>${hn?`<th>${t.nt}</th>`:''}</tr></thead><tbody>${a.map(r=>{const gp=r.rev-r.cost;return`<tr><td>${r[S.lang]}</td><td class="n">${num(r,'rev')}</td><td class="n">${num(r,'cost')}</td><td class="n">${full(gp)}</td><td class="n pos">${pct(gp/r.rev)}</td><td>${chip(r.s,r.id)}</td>${hn?`<td class="wr">${r.n?t[r.n]:''}</td>`:''}</tr>`}).join('')}</tbody><tfoot><tr><td>${t.tot}</td><td class="n">${full(rv)}</td><td class="n">${full(rv-g)}</td><td class="n">${full(g)}</td><td class="n pos">${pct(g/rv)}</td><td></td>${hn?'<td></td>':''}</tr></tfoot></table></div>`;
+  }
+ });
+ $('tb').innerHTML=h||`<div class="card empty">${t.no}</div>`;
+ $('fn').textContent=t.fn;
+}
+$('mb').onclick=e=>{const m=e.target.dataset.m;if(m){S.m=m;render()}};
+$('fs').onchange=e=>{S.s=e.target.value;render()};
+$('q').oninput=e=>{S.q=e.target.value;render()};
+$('rs').onclick=()=>{S.m='all';S.s='all';S.q='';$('q').value='';render()};
+$('bl').onclick=()=>{S.lang=S.lang==='en'?'zh':'en';try{localStorage.setItem('lg',S.lang)}catch(e){}render()};
+$('bt').onclick=()=>{S.theme=dark()?'light':'dark';R.setAttribute('data-theme',S.theme);try{localStorage.setItem('th',S.theme)}catch(e){}render()};
+let ED=false,DB=null;
+const NX={inv:'rec',rec:'pi',pi:'inv'};
+function setLive(on){if(!on)return;const e=$('lv');if(e){e.textContent=on?'● LIVE':'○ offline';e.style.color=on?'#9be8bb':'#d6f5e2'}}
+$('tb').addEventListener('click',async e=>{
+ if(!DB||!ED)return;
+ const b=e.target.closest('[data-act="st"]');
+ if(b){const r=D.find(x=>x.id===b.dataset.id);if(r){try{await DB.collection('items').doc(r.id).update({s:NX[r.s]||'inv'})}catch(x){}}return}
+ const sp=e.target.closest('.ed');
+ if(sp&&!sp.querySelector('input')){
+  const r=D.find(x=>x.id===sp.dataset.id),k=sp.dataset.k;if(!r)return;
+  const i=document.createElement('input');i.type='number';i.value=r[k];i.style.width='150px';i.style.textAlign='right';
+  sp.textContent='';sp.appendChild(i);i.focus();
+  let done=false;
+  const fin=async ok=>{if(done)return;done=true;const v=Number(i.value);if(ok&&isFinite(v)&&v!==r[k]){try{await DB.collection('items').doc(r.id).update({[k]:v})}catch(x){}}render()};
+  i.onkeydown=ev=>{if(ev.key==='Enter')fin(true);if(ev.key==='Escape')fin(false)};
+  i.onblur=()=>fin(true);
+ }
+});
+render();
+(async()=>{
+ try{
+  const db=await claude.use('db');if(!db)return;
+  const user=await claude.use('user');
+  DB=db;try{ED=!!(user&&await user.canEdit())}catch(x){}
+  db.collection('items').onSnapshot(s=>{
+   if(s.empty)return;
+   if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#tb'))return;
+   D=s.docs.map(d=>d.data()).sort((a,b)=>a.o-b.o);
+   setLive(true);render();
+  },()=>setLive(false));
+  render();
+ }catch(x){setLive(false)}
+})();
+</script>
+</body>
+</html>
